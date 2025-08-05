@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>历史事件记录</title>
+    <link rel="stylesheet" href="./styles/timeline.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 页面标题 -->
+        <header class="app-header">
+            <h1><i class="fas fa-clock"></i> 历史事件记录</h1>
+            <p>记录重要的历史时刻</p>
+        </header>
+
+        <!-- 时间线容器 -->
+        <div class="timeline-container">
+            <div class="timeline-wrapper">
+                <!-- 时间线主体 -->
+                <div class="timeline-line"></div>
+                
+                <!-- 事件列表 -->
+                <div class="events-container" id="events-container">
+                    <!-- 事件将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 添加事件按钮 -->
+        <button class="add-event-btn" id="add-event-btn" title="添加历史事件">
+            <i class="fas fa-plus"></i>
+        </button>
+
+        <!-- 添加事件模态框 -->
+        <div class="modal" id="event-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modal-title">添加历史事件</h2>
+                    <button class="close-btn" id="close-modal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <form id="event-form" class="event-form">
+                    <div class="form-group">
+                        <label for="event-date">日期</label>
+                        <input type="date" id="event-date" name="date" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="event-title">事件名称</label>
+                        <input type="text" id="event-title" name="title" placeholder="请输入事件名称" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="event-description">事件简介</label>
+                        <textarea id="event-description" name="description" placeholder="请输入事件简介" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="event-image">插图 (可选)</label>
+                        <input type="file" id="event-image" name="image" accept="image/*">
+                        <div class="image-preview" id="image-preview"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="event-category">分类</label>
+                        <select id="event-category" name="category">
+                            <option value="political">政治</option>
+                            <option value="cultural">文化</option>
+                            <option value="scientific">科学</option>
+                            <option value="social">社会</option>
+                            <option value="economic">经济</option>
+                            <option value="other">其他</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancel-btn">取消</button>
+                        <button type="submit" class="btn btn-primary">保存</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 事件详情模态框 -->
+        <div class="modal" id="detail-modal">
+            <div class="modal-content modal-detail">
+                <div class="modal-header">
+                    <h2 id="detail-title"></h2>
+                    <div class="detail-actions">
+                        <button class="btn btn-small btn-edit" id="edit-event-btn">
+                            <i class="fas fa-edit"></i> 编辑
+                        </button>
+                        <button class="btn btn-small btn-delete" id="delete-event-btn">
+                            <i class="fas fa-trash"></i> 删除
+                        </button>
+                        <button class="close-btn" id="close-detail">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="detail-content">
+                    <div class="detail-date" id="detail-date"></div>
+                    <div class="detail-image" id="detail-image"></div>
+                    <div class="detail-description" id="detail-description"></div>
+                    <div class="detail-category" id="detail-category"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./script/timeline-app.js"></script>
+</body>
+</html>
